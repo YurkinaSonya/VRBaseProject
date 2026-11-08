@@ -96,19 +96,19 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: a714dc8bae1d8f44caa7ef60f89d9744, type: 3}
   m_DeselectOnBackgroundClick: 1
-  m_PointerBehavior: 0
+  m_PointerBehavior: 2
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
 --- !u!1 &2991723508171828835
@@ -170,6 +170,8 @@ GameObject:
   - component: {fileID: 2944127277014356741}
   - component: {fileID: 687961508005794663}
   - component: {fileID: 4781938049343625892}
+  - component: {fileID: 145187216153427438}
+  - component: {fileID: 1730029493365938598}
   m_Layer: 0
   m_Name: UICanvas
   m_TagString: Untagged
@@ -185,17 +187,17 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8649493612045760305}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 2.2}
+  m_LocalScale: {x: 0.002, y: 0.002, z: 0.002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2008166323860312044}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1.5}
+  m_SizeDelta: {x: 700, y: 500}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &4809101866732050846
 Canvas:
   m_ObjectHideFlags: 0
@@ -205,7 +207,7 @@ Canvas:
   m_GameObject: {fileID: 8649493612045760305}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 2
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -283,7 +285,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94c5df0713013ce4e97ffe7c34a024c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIController
-  _views: []
+  _views:
+  - {fileID: 3868928206421585924, guid: dabeabcd1440d4c4c95f5defb596a55f, type: 3}
+--- !u!114 &145187216153427438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8649493612045760305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afe3cda3e244f60419474164d6ba3b0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.TrackedDeviceRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_MaxDistance: 1000
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 0
+--- !u!114 &1730029493365938598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8649493612045760305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef319f013473ee74180bb37a7ecd9167, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRUIRigBinding
 --- !u!1 &8993499463509565719
 GameObject:
   m_ObjectHideFlags: 0

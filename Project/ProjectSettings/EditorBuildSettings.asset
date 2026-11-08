@@ -8,8 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FirstScene.unity
     guid: 19a73a86257c0744d934af61edd7fb94
-  - enabled: 1
-    path: Assets/Scenes/SecondScene.unity
-    guid: c6826116d35819845949ad8bf9536c50
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: ad30464b5a033314b8316fc1d1a19ed0, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: f4852e383502a314f924e367d0aa3813, type: 2}
   m_UseUCBPForAssetBundles: 0
