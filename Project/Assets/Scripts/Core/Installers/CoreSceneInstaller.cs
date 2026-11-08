@@ -27,5 +27,7 @@ public class CoreSceneInstaller : MonoInstaller
         Container.Bind<IHandTextInput>().FromMethod(context => new HandTextInput(
             context.Container.Resolve<ITextInput>(), context.Container.Resolve<IShiftModifier>())).AsSingle();
         Container.Bind<IInputModeSwitcher>().FromInstance(new InputModeSwitcher(_inputModes)).AsSingle();
+        Container.Bind<ICoupledInputSessionFactory>().FromMethod(context => new CoupledInputSessionFactory(
+            context.Container.Resolve<SectorMenu.Domain.ISectorSelectionFactory>())).AsSingle();
     }
 }

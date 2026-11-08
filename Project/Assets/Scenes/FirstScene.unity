@@ -11897,7 +11897,7 @@ GameObject:
   - component: {fileID: 990000000000002}
   - component: {fileID: 990000000000003}
   m_Layer: 0
-  m_Name: Controller Sector Menus
+  m_Name: Coupled Input Mode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11917,53 +11917,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 990000000000011}
-  - {fileID: 990000000000021}
   m_Father: {fileID: 991000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &990000000000010
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 990000000000002}
-    m_Modifications:
-    - target: {fileID: 100000, guid: d5e40211155448a6b925b540b481d6e7, type: 3}
-      propertyPath: m_Name
-      value: LeftSectorMenu
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d5e40211155448a6b925b540b481d6e7, type: 3}
---- !u!4 &990000000000011 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400000, guid: d5e40211155448a6b925b540b481d6e7, type: 3}
-  m_PrefabInstance: {fileID: 990000000000010}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &990000000000020
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 990000000000002}
-    m_Modifications:
-    - target: {fileID: 100000, guid: 7f14428a298e436389ea16842a50d051, type: 3}
-      propertyPath: m_Name
-      value: RightSectorMenu
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7f14428a298e436389ea16842a50d051, type: 3}
---- !u!4 &990000000000021 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400000, guid: 7f14428a298e436389ea16842a50d051, type: 3}
-  m_PrefabInstance: {fileID: 990000000000020}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &990000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11976,8 +11931,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f3e95eadb44735b82a93bc02d0d63b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.InputModeRoot
-  _id: prototype
-  _label: "Тест"
+  _id: coupled
+  _label: "Связка"
 --- !u!1 &991000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -12178,6 +12133,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 312e2c869d7843038bf007961afafe47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.InputModeSelectorView
+--- !u!1001 &990000000000010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 990000000000002}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
+      propertyPath: m_Name
+      value: CoupledInput
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
+--- !u!4 &990000000000011 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
+  m_PrefabInstance: {fileID: 990000000000010}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

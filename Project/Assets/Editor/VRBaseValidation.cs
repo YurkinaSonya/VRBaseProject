@@ -107,8 +107,7 @@ public static class VRBaseValidation
         var floor = GameObject.Find("Floor");
         Check(report, floor && floor.GetComponent<Collider>() && !floor.GetComponent<Renderer>(), "Floor has collision without a renderer");
         var menus = Object.FindObjectsByType<ControllerSectorMenu>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        Check(report, menus.Length == 2 && menus.Any(m => m.Hand == ControllerHand.Left && m.SectorCount == 6)
-            && menus.Any(m => m.Hand == ControllerHand.Right && m.SectorCount == 4), "Independent six- and four-sector controller menus");
+        Check(report, menus.Length == 0, "Prototype sector devices replaced by experimental modes");
         foreach (var menu in menus)
             Check(report, menu.TryValidate(out _), "Sector action bindings: " + menu.name);
         var legacyDevice = canvas ? canvas.transform.Find("TestInputDevice") : null;
@@ -118,13 +117,18 @@ public static class VRBaseValidation
             && gestureInputs.Any(g => g.Hand == ControllerHand.Right), "Independent gesture controllers configured");
         foreach (var gesture in gestureInputs)
             Check(report, gesture.Profile && gesture.Profile.TryValidate(out _), "Gesture layout profile: " + gesture.name);
+        var coupledInputs = Object.FindObjectsByType<CoupledControllerInput>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Check(report, coupledInputs.Length == 1, "One coordinated two-hand input session configured");
+        foreach (var coupled in coupledInputs)
+            Check(report, coupled.Profile && coupled.Profile.Count == 10 && coupled.Profile.TryValidate(out _),
+                "Ten-layout coupled profile: " + coupled.name);
         Check(report, Object.FindFirstObjectByType<InputModeSelectorView>() && Object.FindFirstObjectByType<InputModesHost>(),
             "Input mode host and selector exist");
         var modeBindings = new SerializedObject(Object.FindFirstObjectByType<CoreSceneInstaller>()).FindProperty("_inputModes");
         Check(report, modeBindings.arraySize == 2
             && modeBindings.GetArrayElementAtIndex(0).objectReferenceValue is InputModeRoot firstMode && firstMode.Info.Id == "gesture"
-            && modeBindings.GetArrayElementAtIndex(1).objectReferenceValue is InputModeRoot secondMode && secondMode.Info.Id == "prototype",
-            "Gesture mode is first; six/four-sector prototype is second");
+            && modeBindings.GetArrayElementAtIndex(1).objectReferenceValue is InputModeRoot secondMode && secondMode.Info.Id == "coupled",
+            "Gesture mode is first; coupled mode is second");
         return report;
     }
 

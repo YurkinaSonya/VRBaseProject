@@ -35,6 +35,13 @@ namespace SectorMenu.Unity
             SetVerticesDirty();
         }
 
+        public void SetHighlight(Color color)
+        {
+            if (_highlight == color) return;
+            _highlight = color;
+            SetVerticesDirty();
+        }
+
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();

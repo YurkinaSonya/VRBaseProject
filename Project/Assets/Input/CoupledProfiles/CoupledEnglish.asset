@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ba461c6d592405d95d9b0b625e79640, type: 3}
+  m_Name: CoupledEnglish
+  m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.CoupledInputProfile
+  _layouts:
+  - _badge: "the"
+    _accent: {r: 0.6, g: 0.46, b: 0.82, a: 1}
+    _ring:
+      _symbols:
+      - "t"
+      - "h"
+      - "e"
+      - "a"
+      - "n"
+      - "d"
+  - _badge: "ing"
+    _accent: {r: 0.25, g: 0.62, b: 0.6, a: 1}
+    _ring:
+      _symbols:
+      - "i"
+      - "n"
+      - "g"
+      - "s"
+      - "o"
+      - "r"
+  - _badge: "you"
+    _accent: {r: 0.3, g: 0.52, b: 0.84, a: 1}
+    _ring:
+      _symbols:
+      - "y"
+      - "o"
+      - "u"
+      - "r"
+      - "e"
+      - "s"
+  - _badge: "wit"
+    _accent: {r: 0.3, g: 0.6, b: 0.78, a: 1}
+    _ring:
+      _symbols:
+      - "w"
+      - "i"
+      - "t"
+      - "h"
+      - "f"
+      - "b"
+  - _badge: "com"
+    _accent: {r: 0.36, g: 0.64, b: 0.42, a: 1}
+    _ring:
+      _symbols:
+      - "c"
+      - "o"
+      - "m"
+      - "p"
+      - "l"
+      - "e"
+  - _badge: "jkq"
+    _accent: {r: 0.74, g: 0.47, b: 0.28, a: 1}
+    _ring:
+      _symbols:
+      - "j"
+      - "k"
+      - "q"
+      - "v"
+      - "x"
+      - "z"
+  - _badge: "!?"
+    _accent: {r: 0.76, g: 0.35, b: 0.58, a: 1}
+    _ring:
+      _symbols:
+      - "."
+      - ","
+      - "?"
+      - "!"
+      - "'"
+      - "\""
+  - _badge: "()/"
+    _accent: {r: 0.72, g: 0.62, b: 0.28, a: 1}
+    _ring:
+      _symbols:
+      - "("
+      - ")"
+      - "="
+      - "_"
+      - "/"
+      - "~"
+  - _badge: "0–4"
+    _accent: {r: 0.52, g: 0.48, b: 0.86, a: 1}
+    _ring:
+      _symbols:
+      - "0"
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+  - _badge: "5–9"
+    _accent: {r: 0.74, g: 0.4, b: 0.4, a: 1}
+    _ring:
+      _symbols:
+      - "5"
+      - "6"
+      - "7"
+      - "8"
+      - "9"
+  _activationRadius: 0.25
+  _releaseRadius: 0.12
+  _sectorHysteresis: 4

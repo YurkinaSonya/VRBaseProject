@@ -69,6 +69,12 @@ namespace SectorMenu.Unity
                 _labels[i].text = labels[i] ?? string.Empty;
         }
 
+        public void SetHighlightColor(Color color)
+        {
+            _selectedColor = color;
+            if (_ring) _ring.SetHighlight(color);
+        }
+
         private void OnEnable()
         {
             Application.onBeforeRender += BeforeRender;

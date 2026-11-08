@@ -111,8 +111,8 @@
   <Project Path="Meta.XR.BuildingBlocks.DepthAPI.csproj" />
   <Project Path="Unity.VisualScripting.Shared.Editor.csproj" />
   <Project Path="VRTextInput.Tests.csproj" />
-  <Project Path="Meta.XR.EnvironmentDepth.Editor.csproj" />
   <Project Path="TextEntryModes.Tests.csproj" />
+  <Project Path="Meta.XR.EnvironmentDepth.Editor.csproj" />
   <Project Path="Meta.XR.Guides.Editor.csproj" />
   <Project Path="meta.xr.ai.agentbridge.telemetry.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
