@@ -1,45 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.SceneManagement;
+using Zenject;
 
 [RequireComponent(typeof(Canvas))]
-public class VRUIRigBinding : MonoBehaviour
+public sealed class VRUIRigBinding : MonoBehaviour
 {
-    private void OnEnable()
+    private OVRCameraRig _rig;
+    private InputSystemUIInputModule _input;
+
+    [Inject]
+    public void Construct(OVRCameraRig rig, InputSystemUIInputModule input)
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        _rig = rig;
+        _input = input;
     }
 
     private void Start()
     {
-        BindRig();
+        GetComponent<Canvas>().worldCamera = _rig.centerEyeAnchor.GetComponent<Camera>();
+        _input.xrTrackingOrigin = _rig.trackingSpace;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        BindRig();
-    }
-
-    private void BindRig()
-    {
-        var rig = FindFirstObjectByType<OVRCameraRig>();
-        var canvas = GetComponent<Canvas>();
-        var input = transform.root.GetComponentInChildren<InputSystemUIInputModule>();
-
-        canvas.worldCamera = rig ? rig.centerEyeAnchor.GetComponent<Camera>() : null;
-        if (input)
-            input.xrTrackingOrigin = rig ? rig.trackingSpace : null;
-
-        if (!rig)
-            return;
-
-        // Place the panel relative to the spawn point, rather than attaching it to the user's head.
-        var yaw = Quaternion.Euler(0f, rig.transform.eulerAngles.y, 0f);
-        transform.SetPositionAndRotation(rig.transform.position + yaw * new Vector3(0f, 1.5f, 2.2f), yaw);
+        if (_input && _rig && _input.xrTrackingOrigin == _rig.trackingSpace)
+            _input.xrTrackingOrigin = null;
     }
 }

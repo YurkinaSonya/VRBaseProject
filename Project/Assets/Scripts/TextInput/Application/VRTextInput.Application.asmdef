@@ -1,0 +1,1 @@
+{"name":"VRTextInput.Application","references":["Core.Events","VRTextInput.Domain"],"noEngineReferences":true}

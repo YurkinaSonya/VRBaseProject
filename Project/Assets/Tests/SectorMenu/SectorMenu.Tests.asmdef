@@ -1,0 +1,6 @@
+{
+  "name": "SectorMenu.Tests",
+  "references": ["SectorMenu.Domain"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

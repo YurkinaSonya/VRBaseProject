@@ -1,0 +1,6 @@
+{
+  "name": "VRTextInput.Tests",
+  "references": ["Core.Events", "VRTextInput.Domain", "VRTextInput.Application", "VRTextInput.Unity", "Zenject"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

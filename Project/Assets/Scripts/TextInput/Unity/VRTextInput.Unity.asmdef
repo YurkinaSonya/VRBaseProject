@@ -1,0 +1,1 @@
+{"name":"VRTextInput.Unity","references":["Core.Events","VRTextInput.Domain","VRTextInput.Application","SectorMenu.Domain","Zenject","UnityEngine.UI"]}

@@ -1,0 +1,4 @@
+{
+  "name": "SectorMenu.Unity",
+  "references": ["SectorMenu.Domain", "Unity.InputSystem", "UnityEngine.UI", "Zenject"]
+}

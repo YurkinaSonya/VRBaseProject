@@ -16,6 +16,12 @@ using UnityEngine.XR.Management;
 using UnityEngine.XR.OpenXR;
 using UnityEngine.XR.OpenXR.Features;
 using UnityEngine.XR.OpenXR.Features.Interactions;
+using VRTextInput.Domain;
+using VRTextInput.Unity;
+using SectorMenu.Unity;
+using SectorMenu.Domain;
+using TextEntryModes.Unity;
+using Zenject;
 using Object = UnityEngine.Object;
 
 [InitializeOnLoad]
@@ -62,7 +68,14 @@ public static class VRBaseValidation
             Check(report, settings && settings.GetFeature<OculusTouchControllerProfile>()?.enabled == true,
                 $"{target}: Oculus Touch controller profile");
             var issues = new List<OpenXRFeature.ValidationRule>();
-            OpenXRProjectValidation.GetCurrentValidationIssues(issues, target);
+            // Some OpenXR rules consult the selected UI tab instead of the supplied target.
+            var selectedTarget = EditorUserBuildSettings.selectedBuildTargetGroup;
+            try
+            {
+                EditorUserBuildSettings.selectedBuildTargetGroup = target;
+                OpenXRProjectValidation.GetCurrentValidationIssues(issues, target);
+            }
+            finally { EditorUserBuildSettings.selectedBuildTargetGroup = selectedTarget; }
             foreach (var issue in issues)
                 (issue.error ? report.failed : report.warnings).Add($"{target}: {issue.message}");
         }
@@ -74,9 +87,10 @@ public static class VRBaseValidation
             foreach (var transform in root.GetComponentsInChildren<Transform>(true))
                 CheckMissingScripts(report, transform.gameObject);
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/ProjectContext.prefab");
-        var canvas = prefab.GetComponentInChildren<Canvas>();
-        Check(report, canvas.renderMode == RenderMode.WorldSpace && canvas.GetComponent<TrackedDeviceRaycaster>(), "World-space UI with tracked-device raycaster");
+        var canvas = Object.FindFirstObjectByType<Canvas>();
+        Check(report, canvas && canvas.renderMode == RenderMode.WorldSpace && canvas.GetComponent<TrackedDeviceRaycaster>(), "World-space UI with tracked-device raycaster");
         var input = prefab.GetComponentInChildren<InputSystemUIInputModule>();
+        Check(report, !prefab.GetComponentInChildren<EventSystem>().sendNavigationEvents, "UI pointer clicks reserved separately from text command buttons");
         Check(report, input.actionsAsset && input.trackedDevicePosition && input.trackedDeviceOrientation && input.leftClick, "UI action references assigned");
         Check(report, input.trackedDevicePosition && input.trackedDeviceOrientation
             && input.trackedDevicePosition.action != null && input.trackedDeviceOrientation.action != null
@@ -84,7 +98,33 @@ public static class VRBaseValidation
             && input.trackedDeviceOrientation.action.bindings.Any(b => b.path == "<XRController>/pointerRotation"), "UI uses OpenXR aim pose");
         foreach (var transform in prefab.GetComponentsInChildren<Transform>(true))
             CheckMissingScripts(report, transform.gameObject);
-        Check(report, AssetDatabase.LoadAssetAtPath<ScreenView>(VRBaseProjectSetup.ScreenPath), "Diagnostics screen prefab exists");
+        Check(report, AssetDatabase.LoadAssetAtPath<GameObject>(VRBaseProjectSetup.DisplayPath), "Text display prefab exists");
+        Check(report, AssetDatabase.LoadAssetAtPath<GameObject>(VRBaseProjectSetup.DevicePath), "Test input device prefab exists");
+        var view = Object.FindFirstObjectByType<TextDocumentView>();
+        Check(report, view && view.Content && view.Viewport && !view.GetComponent<InputField>()
+            && string.IsNullOrEmpty(view.Content.text), "Read-only display starts empty");
+        Check(report, RenderSettings.skybox && RenderSettings.skybox.shader.name == "VRTextInput/Ash Violet Sky", "Ash violet gradient sky assigned");
+        var floor = GameObject.Find("Floor");
+        Check(report, floor && floor.GetComponent<Collider>() && !floor.GetComponent<Renderer>(), "Floor has collision without a renderer");
+        var menus = Object.FindObjectsByType<ControllerSectorMenu>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Check(report, menus.Length == 2 && menus.Any(m => m.Hand == ControllerHand.Left && m.SectorCount == 6)
+            && menus.Any(m => m.Hand == ControllerHand.Right && m.SectorCount == 4), "Independent six- and four-sector controller menus");
+        foreach (var menu in menus)
+            Check(report, menu.TryValidate(out _), "Sector action bindings: " + menu.name);
+        var legacyDevice = canvas ? canvas.transform.Find("TestInputDevice") : null;
+        Check(report, legacyDevice && !legacyDevice.gameObject.activeSelf, "Legacy test device is hidden");
+        var gestureInputs = Object.FindObjectsByType<GestureControllerInput>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Check(report, gestureInputs.Length == 2 && gestureInputs.Any(g => g.Hand == ControllerHand.Left)
+            && gestureInputs.Any(g => g.Hand == ControllerHand.Right), "Independent gesture controllers configured");
+        foreach (var gesture in gestureInputs)
+            Check(report, gesture.Profile && gesture.Profile.TryValidate(out _), "Gesture layout profile: " + gesture.name);
+        Check(report, Object.FindFirstObjectByType<InputModeSelectorView>() && Object.FindFirstObjectByType<InputModesHost>(),
+            "Input mode host and selector exist");
+        var modeBindings = new SerializedObject(Object.FindFirstObjectByType<CoreSceneInstaller>()).FindProperty("_inputModes");
+        Check(report, modeBindings.arraySize == 2
+            && modeBindings.GetArrayElementAtIndex(0).objectReferenceValue is InputModeRoot firstMode && firstMode.Info.Id == "gesture"
+            && modeBindings.GetArrayElementAtIndex(1).objectReferenceValue is InputModeRoot secondMode && secondMode.Info.Id == "prototype",
+            "Gesture mode is first; six/four-sector prototype is second");
         return report;
     }
 
@@ -102,10 +142,16 @@ public static class VRBaseValidation
         var report = ProjectReport();
         Save(report, "Project");
         if (report.failed.Count != 0)
+        {
+            if (Application.isBatchMode)
+                EditorApplication.Exit(1);
             return;
+        }
         RuntimeErrors.Clear();
         _started = 0;
         SessionState.SetBool(PendingKey, true);
+        if (SessionState.GetBool("VRBase.ArchitectureOnly", false))
+            XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Standalone).InitManagerOnStart = false;
         EditorApplication.isPlaying = true;
     }
 
@@ -114,7 +160,11 @@ public static class VRBaseValidation
         if (state == PlayModeStateChange.EnteredPlayMode)
             _started = EditorApplication.timeSinceStartup;
         if (state == PlayModeStateChange.EnteredEditMode)
+        {
             SessionState.SetBool(PendingKey, false);
+            if (Application.isBatchMode && SessionState.GetBool("VRBase.ExitAfterPlay", false))
+                EditorApplication.Exit(SessionState.GetInt("VRBase.PlayExitCode", 1));
+        }
     }
 
     private static void OnLog(string message, string stack, LogType type)
@@ -128,42 +178,47 @@ public static class VRBaseValidation
         if (!SessionState.GetBool(PendingKey, false) || !EditorApplication.isPlaying || _started <= 0
             || EditorApplication.timeSinceStartup - _started < 8)
             return;
-        // Link may need several seconds to move from IDLE to READY after entering Play.
-        var activeDisplays = new List<XRDisplaySubsystem>();
-        SubsystemManager.GetSubsystems(activeDisplays);
-        if (EditorApplication.timeSinceStartup - _started < 30 && !activeDisplays.Any(display => display.running))
-            return;
         var report = new Report();
+        GameObject temporaryDevice = null;
+        var previousDeviceActive = false;
         try
         {
             var loader = XRGeneralSettings.Instance?.Manager?.activeLoader;
             report.runtime = OpenXRRuntime.name + " " + OpenXRRuntime.version;
             report.headsetStatus = $"OVR hmdPresent={OVRPlugin.hmdPresent}, userPresent={OVRPlugin.userPresent}, headset={OVRPlugin.GetSystemHeadsetType()}";
-            Check(report, loader is OpenXRLoader, "OpenXR loader active in Play mode");
+            if (!SessionState.GetBool("VRBase.ArchitectureOnly", false))
+                Check(report, loader is OpenXRLoader, "OpenXR loader active in Play mode");
             var displays = new List<XRDisplaySubsystem>();
             SubsystemManager.GetSubsystems(displays);
-            Check(report, displays.Any(d => d.running && d.GetRenderPassCount() > 0), "XR display running with render passes");
+            (displays.Any(d => d.running && d.GetRenderPassCount() > 0) ? report.passed : report.warnings)
+                .Add("XR display running with render passes (requires awake headset)");
             var inputs = new List<XRInputSubsystem>();
             SubsystemManager.GetSubsystems(inputs);
-            Check(report, inputs.Any(i => i.running), "XR input subsystem running");
+            (inputs.Any(i => i.running) ? report.passed : report.warnings).Add("XR input subsystem running");
             foreach (var node in new[] { XRNode.Head, XRNode.LeftHand, XRNode.RightHand })
             {
                 var device = InputDevices.GetDeviceAtXRNode(node);
                 var tracked = device.TryGetFeatureValue(CommonUsages.isTracked, out var value) && value;
                 if (node == XRNode.Head)
-                    Check(report, tracked, "Headset tracked: " + device.name);
+                    (tracked ? report.passed : report.warnings).Add("Headset tracked: " + device.name);
                 else
                     (tracked ? report.passed : report.warnings).Add(node + ": " + device.name + ", tracked=" + tracked);
             }
 
             var rig = Object.FindFirstObjectByType<OVRCameraRig>();
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
-            var screen = Object.FindFirstObjectByType<VRDiagnosticsScreen>();
-            var canvas = screen.GetComponentInParent<Canvas>();
+            var view = Object.FindFirstObjectByType<TextDocumentView>();
+            var canvas = view.GetComponentInParent<Canvas>();
             Check(report, input && input.xrTrackingOrigin == rig.trackingSpace, "UI tracking origin bound to VR rig");
             Check(report, canvas.worldCamera == rig.centerEyeAnchor.GetComponent<Camera>(), "UI event camera bound to center eye");
             Canvas.ForceUpdateCanvases();
-            var button = screen.GetComponentInChildren<Button>();
+            var deviceRoot = canvas.transform.Find("TestInputDevice").gameObject;
+            temporaryDevice = deviceRoot;
+            previousDeviceActive = deviceRoot.activeSelf;
+            deviceRoot.SetActive(true);
+            Canvas.ForceUpdateCanvases();
+            var keys = deviceRoot.GetComponentsInChildren<TextInputKey>();
+            var button = keys[0].GetComponent<Button>();
             var pointer = new ExtendedPointerEventData(EventSystem.current)
             {
                 pointerType = UIPointerType.Tracked,
@@ -172,22 +227,61 @@ public static class VRBaseValidation
             };
             var hits = new List<RaycastResult>();
             canvas.GetComponent<TrackedDeviceRaycaster>().Raycast(pointer, hits);
-            Check(report, hits.Any(hit => hit.gameObject == button.gameObject), "World-space controller ray hits test button");
-            var cube = GameObject.Find("Input Test Cube").GetComponent<Renderer>();
-            var before = new MaterialPropertyBlock();
-            cube.GetPropertyBlock(before);
-            button.onClick.Invoke();
-            var after = new MaterialPropertyBlock();
-            cube.GetPropertyBlock(after);
-            Check(report, before.GetColor("_BaseColor") != after.GetColor("_BaseColor"), "Button click reaches scene through DI event manager");
+            Check(report, hits.Any(hit => hit.gameObject == button.gameObject), "World-space ray hits an input key");
+            var container = Object.FindFirstObjectByType<SceneContext>().Container;
+            var textInput = container.Resolve<ITextInput>();
+            var document = container.Resolve<IReadOnlyTextDocument>();
+            textInput.Edit(TextEditOperation.Clear);
+            foreach (var key in keys.Where(k => k.Action is TypeSymbolAction action && action.Symbol.Value != " "))
+                key.GetComponent<Button>().onClick.Invoke();
+            Check(report, document.Snapshot.Text == "AБ1" && view.Content.text == "AБ1", "Keys -> actions -> input port -> typed events -> document -> view");
+            keys.First(k => k.Action is TypeSymbolAction action && action.Symbol.Value == " ").GetComponent<Button>().onClick.Invoke();
+            Check(report, view.Content.text == "AБ1 ", "Space action");
+            keys.First(k => k.Action is EditTextAction action && action.Operation == TextEditOperation.Backspace).GetComponent<Button>().onClick.Invoke();
+            Check(report, view.Content.text == "AБ1", "Backspace action");
+            deviceRoot.SetActive(false);
+            textInput.Type(TextSymbol.From("X"));
+            Check(report, view.Content.text == "AБ1X", "Disabling device preserves document and other input sources");
+            deviceRoot.SetActive(true);
+            view.enabled = false;
+            textInput.Type(TextSymbol.From("Y"));
+            Check(report, document.Snapshot.Text == "AБ1XY" && view.Content.text == "AБ1X", "Disabled view unsubscribes while document continues");
+            view.enabled = true;
+            Check(report, view.Content.text == "AБ1XY", "Re-enabled view restores current snapshot");
+            var typed = 0;
+            using (container.Resolve<IEventSubscriber>().Subscribe<SymbolTyped>(_ => ++typed))
+            {
+                deviceRoot.SetActive(false);
+                deviceRoot.SetActive(true);
+                button.onClick.Invoke();
+            }
+            Check(report, typed == 1, "Re-enabling device does not duplicate click listeners");
+            keys.First(k => k.Action is EditTextAction action && action.Operation == TextEditOperation.Clear).GetComponent<Button>().onClick.Invoke();
+            Check(report, document.Snapshot.Text == string.Empty && view.Content.text == string.Empty, "Clear action");
+            for (var i = 0; i < 120; ++i)
+                textInput.Type(TextSymbol.From("W"));
+            textInput.Type(TextSymbol.From("Z"));
+            Canvas.ForceUpdateCanvases();
+            var vertices = view.Content.cachedTextGenerator.verts;
+            var lastGlyph = 120 * 4;
+            var lastTop = vertices.Count > lastGlyph
+                ? view.Viewport.InverseTransformPoint(view.Content.transform.TransformPoint(
+                    vertices[lastGlyph].position / view.Content.pixelsPerUnit)).y
+                : float.PositiveInfinity;
+            Check(report, document.Snapshot.Text.Length == 121 && view.Content.text.EndsWith("Z")
+                && lastTop > view.Viewport.rect.yMin && lastTop <= view.Viewport.rect.yMax,
+                "Long text keeps latest input visible without truncating document");
+            textInput.Edit(TextEditOperation.Clear);
             Check(report, RuntimeErrors.Count == 0, "No runtime errors or exceptions");
             report.failed.AddRange(RuntimeErrors.Distinct());
         }
         catch (Exception error) { report.failed.Add(error.ToString()); }
         finally
         {
+            if (temporaryDevice) temporaryDevice.SetActive(previousDeviceActive);
             SessionState.SetBool(PendingKey, false);
             Save(report, "PlayMode");
+            SessionState.SetInt("VRBase.PlayExitCode", report.failed.Count == 0 ? 0 : 1);
             EditorApplication.isPlaying = false;
         }
     }
@@ -198,7 +292,7 @@ public static class VRBaseValidation
         var validation = ProjectReport();
         Save(validation, "Project");
         if (validation.failed.Count != 0)
-            return;
+            throw new InvalidOperationException("Project validation failed. See Logs/VRBase-Project.json.");
         Directory.CreateDirectory("Builds/Quest2");
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
@@ -209,7 +303,7 @@ public static class VRBaseValidation
         });
         File.WriteAllText("Logs/VRBase-Build.txt", $"Result: {report.summary.result}\nErrors: {report.summary.totalErrors}\nSize: {report.summary.totalSize}\nDuration: {report.summary.totalTime}\n");
         if (report.summary.result != BuildResult.Succeeded)
-            Debug.LogError("[VR Base] Android build failed. See Console and Logs/VRBase-Build.txt.");
+            throw new InvalidOperationException("Android build failed. See Console and Logs/VRBase-Build.txt.");
         else
             Debug.Log("[VR Base] Android build succeeded: Builds/Quest2/VRBase.apk");
     }

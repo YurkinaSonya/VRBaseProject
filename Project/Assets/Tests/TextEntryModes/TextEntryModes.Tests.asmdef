@@ -1,0 +1,6 @@
+{
+  "name": "TextEntryModes.Tests",
+  "references": ["TextEntryModes.Domain", "SectorMenu.Domain", "VRTextInput.Domain"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

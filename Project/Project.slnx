@@ -8,6 +8,7 @@
   <Project Path="Unity.ShaderGraph.Editor.csproj" />
   <Project Path="Meta.XR.BuildingBlocks.csproj" />
   <Project Path="Unity.RenderPipelines.Core.Runtime.csproj" />
+  <Project Path="TextEntryModes.Domain.csproj" />
   <Project Path="Unity.Timeline.Editor.csproj" />
   <Project Path="Unity.Multiplayer.Center.Editor.csproj" />
   <Project Path="Unity.Mathematics.csproj" />
@@ -38,6 +39,7 @@
   <Project Path="Unity.Searcher.Editor.csproj" />
   <Project Path="Unity.XR.Hands.csproj" />
   <Project Path="UnityEditor.TestRunner.csproj" />
+  <Project Path="VRTextInput.Unity.csproj" />
   <Project Path="Unity.VisualScripting.Core.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.Runtime.csproj" />
   <Project Path="Meta.XR.Editor.UserInterface.csproj" />
@@ -46,6 +48,7 @@
   <Project Path="Unity.VisualScripting.State.Editor.csproj" />
   <Project Path="Unity.Burst.CodeGen.csproj" />
   <Project Path="Meta.XR.BuildingBlocks.AIBlocks.csproj" />
+  <Project Path="TextEntryModes.Unity.csproj" />
   <Project Path="Unity.VisualScripting.Flow.csproj" />
   <Project Path="Unity.PerformanceTesting.csproj" />
   <Project Path="meta.xr.ai.agentbridge.editor.csproj" />
@@ -59,10 +62,12 @@
   <Project Path="Unity.Rider.Editor.csproj" />
   <Project Path="Unity.VisualScripting.State.csproj" />
   <Project Path="Meta.XR.Editor.TelemetryUI.csproj" />
+  <Project Path="SectorMenu.Domain.csproj" />
   <Project Path="Meta.XR.MultiplayerBlocks.Fusion.Editor.csproj" />
   <Project Path="Unity.AI.Navigation.Updater.csproj" />
   <Project Path="Meta.XR.Editor.BuildingBlocks.AIBlocks.csproj" />
   <Project Path="meta.xr.json.csproj" />
+  <Project Path="VRTextInput.Domain.csproj" />
   <Project Path="Meta.XR.Editor.ToolingSupport.csproj" />
   <Project Path="UnityEditor.UI.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj" />
@@ -89,6 +94,7 @@
   <Project Path="Unity.Collections.CodeGen.csproj" />
   <Project Path="Meta.XR.MetaWand.Editor.csproj" />
   <Project Path="Unity.XR.Management.csproj" />
+  <Project Path="SectorMenu.Unity.csproj" />
   <Project Path="Meta.XR.Editor.Guide.About.csproj" />
   <Project Path="Unity.Mathematics.Editor.csproj" />
   <Project Path="Unity.VisualScripting.SettingsProvider.Editor.csproj" />
@@ -104,15 +110,19 @@
   <Project Path="Unity.ShaderGraph.Utilities.csproj" />
   <Project Path="Meta.XR.BuildingBlocks.DepthAPI.csproj" />
   <Project Path="Unity.VisualScripting.Shared.Editor.csproj" />
+  <Project Path="VRTextInput.Tests.csproj" />
   <Project Path="Meta.XR.EnvironmentDepth.Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="TextEntryModes.Tests.csproj" />
   <Project Path="Meta.XR.Guides.Editor.csproj" />
   <Project Path="meta.xr.ai.agentbridge.telemetry.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.XR.OpenXR.Features.MetaQuestSupport.csproj" />
   <Project Path="Meta.XR.ImmersiveDebugger.Interface.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Meta.XR.Editor.UPST.Notifications.csproj" />
   <Project Path="Unity.CollabProxy.Editor.csproj" />
   <Project Path="Unity.RenderPipeline.Universal.ShaderLibrary.csproj" />
+  <Project Path="Core.Events.csproj" />
   <Project Path="Meta.XR.RuntimeOptimizer.csproj" />
   <Project Path="Meta.XR.Editor.Callbacks.csproj" />
   <Project Path="Unity.XR.OpenXR.Features.RuntimeDebugger.csproj" />
@@ -122,8 +132,10 @@
   <Project Path="Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.csproj" />
   <Project Path="Meta.XR.Editor.StatusMenu.csproj" />
   <Project Path="Unity.XR.OpenXR.Features.MetaHandMeshData.csproj" />
+  <Project Path="SectorMenu.Tests.csproj" />
   <Project Path="Unity.InputSystem.DocCodeSamples.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.Shaders.csproj" />
+  <Project Path="VRTextInput.Application.csproj" />
   <Project Path="Unity.RenderPipelines.Core.Runtime.Shared.csproj" />
   <Project Path="Unity.InternalAPIEngineBridge.004.csproj" />
   <Project Path="Meta.XR.Editor.EditorCoroutine.csproj" />
@@ -141,6 +153,5 @@
   <Project Path="Unity.RenderPipelines.Universal.Config.Runtime.csproj" />
   <Project Path="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj" />
   <Project Path="Unity.RenderPipelines.Core.ShaderLibrary.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Unity.XR.OpenXR.Features.OculusQuestSupport.csproj" />
 </Solution>

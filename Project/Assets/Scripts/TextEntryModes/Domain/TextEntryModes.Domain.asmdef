@@ -1,0 +1,5 @@
+{
+  "name": "TextEntryModes.Domain",
+  "references": ["SectorMenu.Domain", "VRTextInput.Domain"],
+  "noEngineReferences": true
+}

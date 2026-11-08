@@ -1,13 +1,14 @@
 using UnityEngine;
+using UnityEngine.InputSystem.UI;
 using Zenject;
 
 public class CoreProjectInstaller : MonoInstaller
 {
-    [SerializeField] private UIController _uiController;
+    [SerializeField] private InputSystemUIInputModule _uiInputModule;
 
     public override void InstallBindings()
     {
-        Container.Bind<EventManager>().AsSingle();
-        Container.Bind<UIController>().FromInstance(_uiController).AsSingle();
+        Container.BindInterfacesAndSelfTo<EventManager>().AsSingle();
+        Container.Bind<InputSystemUIInputModule>().FromInstance(_uiInputModule).AsSingle();
     }
 }

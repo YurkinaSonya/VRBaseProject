@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.InputSystem.XR;
+using Zenject;
 
 [RequireComponent(typeof(LineRenderer))]
 public class VRUIPointer : MonoBehaviour
@@ -12,6 +13,10 @@ public class VRUIPointer : MonoBehaviour
     [SerializeField] private float _maxDistance = 5f;
 
     private LineRenderer _line;
+    private InputSystemUIInputModule _input;
+
+    [Inject]
+    public void Construct(InputSystemUIInputModule input) => _input = input;
 
     public void Configure(Transform trackingOrigin, bool leftHand)
     {
@@ -38,8 +43,7 @@ public class VRUIPointer : MonoBehaviour
         var origin = _trackingOrigin.TransformPoint(position.ReadValue());
         var direction = _trackingOrigin.rotation * rotation.ReadValue() * Vector3.forward;
         var distance = _maxDistance;
-        var input = UnityEngine.EventSystems.EventSystem.current?.currentInputModule as InputSystemUIInputModule;
-        var hit = input ? input.GetLastRaycastResult(controller.deviceId) : default;
+        var hit = _input ? _input.GetLastRaycastResult(controller.deviceId) : default;
         if (hit.isValid)
             distance = Mathf.Min(distance, Vector3.Distance(origin, hit.worldPosition));
         if (Physics.Raycast(origin, direction, out var worldHit, distance, ~0, QueryTriggerInteraction.Ignore))

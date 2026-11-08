@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0c251d33da4eb2887de8d531e1cb02, type: 3}
+  m_Name: GestureEnglish
+  m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.GestureInputProfile
+  _left:
+    _center:
+      _symbols:
+      - " "
+      - "e"
+      - "t"
+      - "a"
+      - "o"
+      - "i"
+    _left:
+      _symbols:
+      - "0"
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    _right:
+      _symbols:
+      - "v"
+      - "k"
+      - "j"
+      - "q"
+      - "x"
+      - "z"
+    _up:
+      _symbols:
+      - "l"
+      - "u"
+      - "c"
+      - "m"
+      - "f"
+      - "w"
+    _neutralEulerOffset: {x: 0, y: 0, z: 0}
+  _right:
+    _center:
+      _symbols:
+      - "n"
+      - "s"
+      - "h"
+      - "r"
+      - "d"
+      - "."
+    _left:
+      _symbols:
+      - "("
+      - ")"
+      - "6"
+      - "7"
+      - "8"
+      - "9"
+    _right:
+      _symbols:
+      - "="
+      - "_"
+      - "/"
+      - "?"
+      - "'"
+      - "\""
+    _up:
+      _symbols:
+      - ","
+      - "~"
+      - "y"
+      - "g"
+      - "p"
+      - "b"
+    _neutralEulerOffset: {x: 0, y: 0, z: 0}
+  _activationRadius: 0.25
+  _releaseRadius: 0.12
+  _sectorHysteresis: 4
+  _poseMargin: 0.12
+  _poseSettleSeconds: 0.06
+  _centerBias: 0.04
+  _upPitchDegrees: 65
