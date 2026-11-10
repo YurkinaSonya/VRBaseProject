@@ -21,6 +21,7 @@ using VRTextInput.Unity;
 using SectorMenu.Unity;
 using SectorMenu.Domain;
 using TextEntryModes.Unity;
+using VRTutorial.Unity;
 using Zenject;
 using Object = UnityEngine.Object;
 
@@ -129,6 +130,20 @@ public static class VRBaseValidation
             && modeBindings.GetArrayElementAtIndex(0).objectReferenceValue is InputModeRoot firstMode && firstMode.Info.Id == "gesture"
             && modeBindings.GetArrayElementAtIndex(1).objectReferenceValue is InputModeRoot secondMode && secondMode.Info.Id == "coupled",
             "Gesture mode is first; coupled mode is second");
+        var tutorial = Object.FindFirstObjectByType<TutorialController>();
+        Check(report, tutorial && tutorial.Scenario, "Tutorial widget and scenario configured");
+        if (tutorial && tutorial.Scenario)
+        {
+            try
+            {
+                var infos = new TextEntryModes.Domain.InputModeInfo[modeBindings.arraySize];
+                for (var i = 0; i < infos.Length; ++i)
+                    infos[i] = ((InputModeRoot)modeBindings.GetArrayElementAtIndex(i).objectReferenceValue).Info;
+                foreach (var info in infos)
+                    Check(report, tutorial.Scenario.BuildPlan(info.Id, infos).Length > 0, "Tutorial route from " + info.Id);
+            }
+            catch (Exception exception) { report.failed.Add("Tutorial scenario: " + exception.Message); }
+        }
         return report;
     }
 

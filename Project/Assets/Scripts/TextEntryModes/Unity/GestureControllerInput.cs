@@ -30,6 +30,8 @@ namespace TextEntryModes.Unity
         private Quaternion _neutralOffset;
         public GestureInputProfile Profile => _profile;
         public ControllerHand Hand => _hand;
+        public ISectorSelection Selection => _selection;
+        public GestureRingSelection PoseSelection => _pose;
 
         [Inject]
         public void Construct(ISectorSelectionFactory factory, IControllerInput controller, IHandTextInput textInput,

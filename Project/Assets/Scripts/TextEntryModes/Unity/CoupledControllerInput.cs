@@ -30,6 +30,7 @@ namespace TextEntryModes.Unity
         private bool _renderedShift;
         private bool _subscribed;
         public CoupledInputProfile Profile => _profile;
+        public CoupledInputSession Session => _session;
 
         [Inject]
         public void Construct(ICoupledInputSessionFactory factory, IControllerInput controllers,

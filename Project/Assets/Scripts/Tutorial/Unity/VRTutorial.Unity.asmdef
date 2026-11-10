@@ -1,0 +1,4 @@
+{
+  "name": "VRTutorial.Unity",
+  "references": ["VRTutorial.Domain", "Core.Events", "SectorMenu.Domain", "SectorMenu.Unity", "TextEntryModes.Domain", "TextEntryModes.Unity", "VRTextInput.Domain", "UnityEngine.UI", "Zenject"]
+}

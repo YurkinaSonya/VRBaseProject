@@ -4,6 +4,8 @@ using VRTextInput.Unity;
 using VRTextInput.Domain;
 using TextEntryModes.Domain;
 using TextEntryModes.Unity;
+using VRTutorial.Domain;
+using VRTutorial.Unity;
 using Zenject;
 
 public class CoreSceneInstaller : MonoInstaller
@@ -29,5 +31,7 @@ public class CoreSceneInstaller : MonoInstaller
         Container.Bind<IInputModeSwitcher>().FromInstance(new InputModeSwitcher(_inputModes)).AsSingle();
         Container.Bind<ICoupledInputSessionFactory>().FromMethod(context => new CoupledInputSessionFactory(
             context.Container.Resolve<SectorMenu.Domain.ISectorSelectionFactory>())).AsSingle();
+        Container.Bind<TutorialModeCatalog>().FromInstance(new TutorialModeCatalog(_inputModes)).AsSingle();
+        Container.Bind<ITutorialSessionFactory>().FromInstance(new TutorialSessionFactory()).AsSingle();
     }
 }

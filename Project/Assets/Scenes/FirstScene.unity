@@ -7066,7 +7066,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &1301519069
 Canvas:
   m_ObjectHideFlags: 0
@@ -7098,10 +7098,11 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1301519064}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2.2}
+  m_LocalPosition: {x: 0, y: 0, z: 1.705}
   m_LocalScale: {x: 0.002, y: 0.002, z: 0.002}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 994000000000002}
   - {fileID: 993000000000002}
   - {fileID: 1905401500}
   - {fileID: 767709573}
@@ -7109,8 +7110,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 1.5}
-  m_SizeDelta: {x: 700, y: 500}
+  m_AnchoredPosition: {x: 0, y: 1.336}
+  m_SizeDelta: {x: 700, y: 900}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1310804470
 GameObject:
@@ -11932,7 +11933,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.InputModeRoot
   _id: coupled
-  _label: "Связка"
+  _label: "\u0421\u0432\u044F\u0437\u043A\u0430"
+--- !u!1001 &990000000000010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 990000000000002}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
+      propertyPath: m_Name
+      value: CoupledInput
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
+--- !u!4 &990000000000011 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
+  m_PrefabInstance: {fileID: 990000000000010}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &991000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -11960,7 +11983,7 @@ Transform:
   m_GameObject: {fileID: 991000000000001}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.164, z: -0.495}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12040,7 +12063,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.InputModeRoot
   _id: gesture
-  _label: "Жесты"
+  _label: "\u0416\u0435\u0441\u0442\u044B"
 --- !u!1001 &992000000000010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12110,7 +12133,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 993000000000001}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 30, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12133,28 +12156,86 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 312e2c869d7843038bf007961afafe47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TextEntryModes.Unity::TextEntryModes.Unity.InputModeSelectorView
---- !u!1001 &990000000000010
-PrefabInstance:
+--- !u!1 &994000000000001
+GameObject:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 990000000000002}
-    m_Modifications:
-    - target: {fileID: 100000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
-      propertyPath: m_Name
-      value: CoupledInput
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
---- !u!4 &990000000000011 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400000, guid: 76a71e7b6c6a4e7881df48de479f5111, type: 3}
-  m_PrefabInstance: {fileID: 990000000000010}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 994000000000002}
+  - component: {fileID: 994000000000003}
+  - component: {fileID: 994000000000004}
+  - component: {fileID: 994000000000005}
+  m_Layer: 5
+  m_Name: Tutorial Widget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &994000000000002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994000000000001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1301519070}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -44}
+  m_SizeDelta: {x: 320, y: 52}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &994000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e3e785811944ebb86179e06c7e48eb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VRTutorial.Unity::VRTutorial.Unity.TutorialController
+  _scenario: {fileID: 11400000, guid: 07b5939bb0d442cca38f3ce85f1592a4, type: 2}
+  _observer: {fileID: 994000000000004}
+  _feedback: {fileID: 994000000000005}
+--- !u!114 &994000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994000000000001}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65999b925c014d92b569101abfc4e077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VRTutorial.Unity::VRTutorial.Unity.TutorialObservationBridge
+--- !u!114 &994000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ded3cbde654b08a449e4f20a9745ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VRTutorial.Unity::VRTutorial.Unity.TutorialFeedback
+  _textField: {fileID: 1905401500}
+  _modeSwitch: {fileID: 993000000000002}
+  _worldParent: {fileID: 991000000000002}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -12163,5 +12244,5 @@ SceneRoots:
   - {fileID: 1270079196}
   - {fileID: 680086373}
   - {fileID: 849584908}
-  - {fileID: 1301519070}
   - {fileID: 991000000000002}
+  - {fileID: 1301519070}

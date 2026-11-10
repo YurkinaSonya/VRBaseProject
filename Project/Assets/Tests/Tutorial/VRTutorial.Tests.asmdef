@@ -1,0 +1,6 @@
+{
+  "name": "VRTutorial.Tests",
+  "references": ["VRTutorial.Domain", "SectorMenu.Domain", "TextEntryModes.Domain"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
