@@ -6989,6 +6989,7 @@ GameObject:
   - component: {fileID: 1301519067}
   - component: {fileID: 1301519066}
   - component: {fileID: 1301519065}
+  - component: {fileID: 995000000000003}
   m_Layer: 5
   m_Name: Text Input Workspace
   m_TagString: Untagged
@@ -12236,6 +12237,28 @@ MonoBehaviour:
   _textField: {fileID: 1905401500}
   _modeSwitch: {fileID: 993000000000002}
   _worldParent: {fileID: 991000000000002}
+--- !u!114 &995000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301519064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d8860be49448af8fa057c51acd28e5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: VRWorkspace.Unity::VRWorkspace.Unity.MovableWorkspace
+  _trackingOrigin: {fileID: 2001183290}
+  _content:
+  - {fileID: 1905401500}
+  - {fileID: 993000000000002}
+  - {fileID: 994000000000002}
+  _initialDistance: 1.65
+  _heightBelowEyes: 0.3
+  _maxGrabDistance: 5
+  _nearGrabDistance: 0.09
+  _placeInFrontOnStart: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

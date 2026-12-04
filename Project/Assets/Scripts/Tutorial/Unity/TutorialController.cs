@@ -1,4 +1,5 @@
 using TextEntryModes.Domain;
+using SectorMenu.Domain;
 using UnityEngine;
 using UnityEngine.UI;
 using VRTutorial.Domain;
@@ -14,17 +15,20 @@ namespace VRTutorial.Unity
         [SerializeField] private TutorialFeedback _feedback;
         private IInputModeSwitcher _modes;
         private ITutorialSessionFactory _factory;
+        private IInputCaptureState _capture;
         private TutorialSession _session;
         private GameObject _panel;
         private Text _startLabel, _title, _instruction, _status, _progress, _nextLabel;
         private Button _back;
+        private RectTransform[] _footerButtons;
         private int _shownVisit = -1;
         private bool _observing;
         private bool _paused;
         private TutorialFocus _shownFocus;
         public TutorialScenario Scenario => _scenario;
 
-        [Inject] public void Construct(IInputModeSwitcher modes, ITutorialSessionFactory factory) { _modes = modes; _factory = factory; }
+        [Inject] public void Construct(IInputModeSwitcher modes, ITutorialSessionFactory factory, IInputCaptureState capture)
+        { _modes = modes; _factory = factory; _capture = capture; }
         private void Start()
         {
             CreateUi();
@@ -98,10 +102,23 @@ namespace VRTutorial.Unity
             else if (step.Goal == TutorialGoal.TextMatches)
                 _status.text = "Введите: " + step.TargetText + "\nВ этом задании: " + (_session.PracticeText.Length == 0 ? "…" : _session.PracticeText);
             else _status.text = step.Goal == TutorialGoal.Manual ? "Нажмите «Далее», когда будете готовы." : "Шаг можно пройти самостоятельно или перейти дальше.";
+            ResizeInstruction();
+        }
+        private void ResizeInstruction()
+        {
+            // Keep the original spacing for short steps; grow downwards to fit every wrapped line.
+            var height = Mathf.Max(120f, Mathf.Ceil(_instruction.preferredHeight) + 2f);
+            var extra = height - 120f;
+            _instruction.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            _status.rectTransform.anchoredPosition = new Vector2(24, -182 - extra);
+            foreach (var button in _footerButtons)
+                button.anchoredPosition = new Vector2(button.anchoredPosition.x, -276 - extra);
+            ((RectTransform)_panel.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 310 + extra);
         }
         private void Update()
         {
-            if (!_paused && _modes.IsRunning && _session != null && _session.IsRunning) _session.Tick(Mathf.Min(Time.unscaledDeltaTime, 0.1f));
+            if (!_paused && !_capture.IsCaptured && _modes.IsRunning && _session != null && _session.IsRunning)
+                _session.Tick(Mathf.Min(Time.unscaledDeltaTime, 0.1f));
         }
         private void StopObservation()
         {
@@ -140,7 +157,8 @@ namespace VRTutorial.Unity
             _back = CreateButton(_panel.transform, "Back", "Назад", new Vector2(-206, -276), new Vector2(180, 44), () => _session?.Previous(), true);
             var next = CreateButton(_panel.transform, "Next", "Далее", new Vector2(0, -276), new Vector2(180, 44), () => _session?.Next(), true);
             _nextLabel = next.GetComponentInChildren<Text>();
-            CreateButton(_panel.transform, "Stop", "Закрыть", new Vector2(206, -276), new Vector2(180, 44), () => _session?.Stop(), true);
+            var stop = CreateButton(_panel.transform, "Stop", "Закрыть", new Vector2(206, -276), new Vector2(180, 44), () => _session?.Stop(), true);
+            _footerButtons = new[] { (RectTransform)_back.transform, (RectTransform)next.transform, (RectTransform)stop.transform };
             _panel.SetActive(false);
         }
         private static Text CreateText(Transform parent, Vector2 position, Vector2 size, int fontSize)

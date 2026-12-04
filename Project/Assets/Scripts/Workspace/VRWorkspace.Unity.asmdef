@@ -1,0 +1,4 @@
+{
+  "name": "VRWorkspace.Unity",
+  "references": ["Core.Events", "SectorMenu.Domain", "SectorMenu.Unity", "Oculus.Interaction", "Unity.InputSystem", "UnityEngine.UI", "Zenject"]
+}

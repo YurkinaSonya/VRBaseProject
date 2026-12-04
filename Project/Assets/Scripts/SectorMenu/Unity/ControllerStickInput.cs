@@ -13,13 +13,15 @@ namespace SectorMenu.Unity
         public bool SecondaryPressed { get; }
         public bool GripHeld { get; }
         public bool CancelHeld { get; }
-        public ControllerInputSample(Vector2 stick, bool primary, bool secondary, bool grip, bool cancelHeld = false)
+        public bool StickClicked { get; }
+        public ControllerInputSample(Vector2 stick, bool primary, bool secondary, bool grip, bool cancelHeld = false, bool stickClicked = false)
         {
             Stick = stick;
             PrimaryPressed = primary;
             SecondaryPressed = secondary;
             GripHeld = grip;
             CancelHeld = cancelHeld;
+            StickClicked = stickClicked;
         }
     }
 
@@ -57,7 +59,9 @@ namespace SectorMenu.Unity
             var grip = controller.TryGetChildControl<ButtonControl>("gripPressed")?.isPressed == true;
             var trigger = controller.TryGetChildControl<ButtonControl>("triggerPressed");
             var cancel = trigger != null && (trigger.isPressed || trigger.wasPressedThisFrame);
-            sample = new ControllerInputSample(stick.ReadUnprocessedValue(), primary, secondary, grip, cancel);
+            var stickClicked = hand == ControllerHand.Right
+                && controller.TryGetChildControl<ButtonControl>("thumbstickClicked")?.isPressed == true;
+            sample = new ControllerInputSample(stick.ReadUnprocessedValue(), primary, secondary, grip, cancel, stickClicked);
             return true;
         }
     }
